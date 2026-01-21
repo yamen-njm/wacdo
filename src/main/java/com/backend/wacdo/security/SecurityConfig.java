@@ -21,6 +21,7 @@ public class SecurityConfig {
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .csrf( csrf -> csrf.disable())
                 .authorizeHttpRequests( requests ->
+                                       // TO Modify
                         requests.requestMatchers("/api/auth/**").permitAll()
                                 .requestMatchers(HttpMethod.GET,"/api/**").hasAnyAuthority("USER","ADMIN")
                                 .requestMatchers("/api/**").hasAuthority("ADMIN")
